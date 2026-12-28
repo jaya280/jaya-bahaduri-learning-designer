@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jaya Bahaduri portfolio</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--deep:#222831;--light:#f2f2f2;--rose:#fbcfab;--amber:#f96d00;--dark:#14181d;
+--bg:light-dark(#ffffff,color-mix(in srgb,var(--dark) 72%,#000));--ink:light-dark(var(--dark),#f3f7fb);
+--soft:light-dark(color-mix(in srgb,var(--dark) 78%,#fff),color-mix(in srgb,var(--light) 45%,#e6edf3));
+--hero:light-dark(var(--light),var(--dark));--panel:light-dark(color-mix(in srgb,var(--light) 20%,#fff),var(--dark));
+--line:light-dark(color-mix(in srgb,var(--deep) 30%,#fff),color-mix(in srgb,var(--light) 35%,var(--dark)));
+--ondeep:color-mix(in srgb,var(--light) 45%,#fff);--deepline:color-mix(in srgb,var(--deep) 65%,#fff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:clamp(38px,5.4vw,64px);line-height:1.03;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+a{color:inherit}a,button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:8px}
+.in{max-width:1240px;margin:auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.ic{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;z-index:9;background:var(--amber);color:var(--dark);padding:10px 16px}
+header{position:sticky;top:0;z-index:5;background:var(--hero);padding:0 max(5vw,16px)}
+header .in{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
+header b{font-weight:800;font-size:18px;white-space:nowrap}
+nav{display:flex;gap:4px}nav a{padding:10px 12px;min-height:44px;display:flex;align-items:center;text-decoration:none;font-weight:600;font-size:16px;border-radius:99px}
+nav a:hover{background:var(--ink);color:var(--bg)}
+#top{background:var(--hero);padding-top:clamp(16px,3vw,40px)}
+#top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+#top p{margin:22px 0 28px;font-size:19px;max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:10px 22px;border-radius:99px;border:2px solid var(--ink);background:none;color:var(--ink);font:600 16px/1.2 "Hanken Grotesk",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.full{background:var(--ink);color:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+#dish{width:100%;max-width:600px;display:block;margin:auto}
+#dish a{cursor:pointer}#dish .c{transform-box:fill-box;transform-origin:center;transition:transform .25s cubic-bezier(.3,1.6,.6,1)}
+#dish a:hover .c,#dish a:focus .c{transform:scale(1.06)}#dish a:focus{outline:none}#dish a:focus .b{stroke:#fff;stroke-width:6}
+#dish text{font-weight:800;font-size:27px;fill:var(--dark);text-anchor:middle;pointer-events:none}#dish .n{font-weight:600;font-size:23px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:32px}
+.head p{max-width:36em;color:var(--soft);margin-top:12px}
+#filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+#filters button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:99px;border:2px solid var(--line);background:none;color:var(--ink);font:600 16px/1.2 "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
+#filters button:hover{border-color:var(--ink)}#filters [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.card{grid-column:span 2;display:flex;flex-direction:column;border-radius:24px;padding:26px;background:var(--panel);text-decoration:none;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}.card.big{grid-column:span 3;padding:clamp(26px,3vw,40px)}.card.big h3{font-size:clamp(25px,2.6vw,32px)}
+.card[hidden]{display:none}
+.deep{background:var(--deep);color:#fff}.amber{background:var(--amber);color:var(--dark)}.rose{background:var(--rose);color:var(--dark)}
+.kind{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;margin-bottom:10px}.card p{margin-top:12px}
+.path{margin:18px 0 0;font-size:16px;line-height:1.35}
+.path li{position:relative;padding:0 0 13px 24px}
+.path li::before{content:"";position:absolute;left:0;top:4px;width:12px;height:12px;border-radius:50%;background:var(--rose)}
+.path li:not(:last-child)::after{content:"";position:absolute;left:5px;top:16px;bottom:-4px;width:2px;background:var(--line)}
+.path li:last-child::before{background:var(--amber)}
+.deep .path li::after{background:var(--deepline)!important}.amber .path li::before{background:var(--deep)}.amber .path li::after{background:color-mix(in srgb,var(--amber) 65%,var(--dark))!important}.amber .path li:last-child::before{background:var(--dark)}
+.facts{display:grid;gap:10px;margin-top:18px}.facts li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px}.facts b{font-weight:600}
+.go{margin-top:auto;padding-top:22px;font-weight:800;display:flex;align-items:center;gap:8px}.go svg{transition:transform .2s}.card:hover .go svg{transform:translateX(5px)}
+.play{display:grid;place-items:center;width:56px;height:56px;margin-bottom:18px;border-radius:50%;background:var(--dark);color:var(--amber);font-size:23px}
+#path{background:var(--deep);color:#fff}
+.job{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:12px 48px;padding:30px 0;border-top:2px solid var(--deepline)}
+.job span{display:flex;gap:8px;align-items:center;margin-top:8px;color:var(--ondeep);font-weight:500}.job li{padding-left:22px;position:relative;margin-bottom:10px}
+.job li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--amber)}
+#about .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+#about img{width:100%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:14px solid var(--rose);display:block}
+#about p{margin-top:18px;max-width:38em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:36px}.two h3{display:flex;align-items:center;gap:9px;font-size:19px;margin-bottom:8px}.two li,.two p{color:var(--soft);font-size:16px;margin:0 0 8px}
+#contact{background:var(--amber);color:var(--dark)}#contact .btn{border-color:var(--dark);color:var(--dark)}#contact .full{background:var(--dark);color:#fff}
+#mail{display:block;font-weight:800;font-size:clamp(19px,3.6vw,40px);margin:18px 0 26px;overflow-wrap:anywhere;letter-spacing:-.02em;user-select:all}
+#contact small{display:flex;align-items:center;gap:7px;margin-top:34px;font-size:15px}
+@media(max-width:900px){.card,.card.big{grid-column:span 3}}
+@media(max-width:680px){#top .in,#about .in,.job{grid-template-columns:minmax(0,1fr)}#cards{grid-template-columns:minmax(0,1fr)}.card,.card.big{grid-column:auto}
+nav a{padding:10px 8px;font-size:15px}nav a.x{display:none}#about img{max-width:260px}#dish{max-width:440px}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){header b{font-size:16px}.facts li{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Project block: one course, four documents */
+.set{grid-column:1/-1;border-radius:24px;padding:clamp(26px,3vw,40px);background:var(--rose);color:var(--dark)}.set[hidden]{display:none}
+.set h3{font-size:clamp(28px,3.2vw,40px);letter-spacing:-.02em}.set .txt p{margin-top:12px;max-width:44em}.set small{display:block;margin-top:22px;font-size:15px}
+.docs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px}
+.docs li{display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden}
+.docs img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:top;border-bottom:2px solid var(--rose)}
+.docs div{display:flex;flex-direction:column;flex:1;padding:18px 18px 10px}.docs h4{margin:0;font-size:19px;line-height:1.2;font-weight:800}.docs p{margin:8px 0 14px;font-size:16px;line-height:1.45}
+.docs span{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:auto}.docs a{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-weight:800;font-size:16px;text-underline-offset:4px}.docs a+a{font-weight:600}
+@media(max-width:1000px){.docs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.docs{grid-template-columns:minmax(0,1fr)}}
+.set.dark{background:var(--deep);color:#fff}.set.dark .docs{color:var(--dark)}.set.dark .docs img{border-color:var(--light)}
+.set.dark{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,4vw,56px)}.set.dark[hidden]{display:none}.set.dark .docs{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}.set.dark .txt p{margin-top:12px}
+@media(max-width:1000px){.set.dark{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.set.dark .docs{grid-template-columns:minmax(0,1fr)}}
+/* Playable decision */
+.play-it{background:#fff;color:var(--dark);border-radius:24px;overflow:hidden;max-width:560px;width:100%;margin:auto;box-shadow:0 10px 0 var(--dark)}
+.play-it img{display:block;width:100%;height:auto;aspect-ratio:986/814;max-height:330px;object-fit:cover;object-position:50% 0}
+.play-it div{padding:22px 24px 24px;min-height:278px}.play-it h2{font-size:25px;letter-spacing:-.01em}#top .play-it p{margin:6px 0 14px;font-size:16px}
+.play-it button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;margin-top:9px;padding:9px 14px;border:2px solid var(--dark);border-radius:12px;background:#fff;color:var(--dark);font:600 16px/1.3 "Hanken Grotesk",system-ui,sans-serif;text-align:left;cursor:pointer}
+.play-it button:hover{background:var(--amber)}.play-it button .ic{flex:none}
+.strip{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-weight:600;font-size:16px}.strip li{display:flex;align-items:center;gap:8px}
+@media(max-width:680px){.play-it div{padding:18px 18px 22px;min-height:0}}
+/* Look "studio": inset charcoal panels, thin headlines, one bright accent */
+body{padding:10px}h1,h2{font-weight:300;letter-spacing:-.03em}h2{font-size:clamp(34px,4.4vw,58px)}h3,.set h3{font-weight:500}.docs h4{font-weight:600}
+h1{font-size:clamp(40px,5.2vw,70px)}h1 em{color:var(--amber);font-weight:400}
+header{position:absolute;left:10px;right:10px;top:10px;background:none;color:#fff;--ink:#fff;--bg:#222831}header .in{min-height:88px}header b{font-weight:500;font-size:22px}nav a{font-weight:500}
+html{scroll-padding-top:0}
+#top,#path,#contact{border-radius:20px}
+#top{--ink:#fff;--bg:var(--deep);color:#fff;background:#393e46;position:relative;overflow:hidden;padding-top:112px;padding-bottom:64px;min-height:min(calc(100vh - 20px),860px);display:grid;align-items:center}
+#top::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#272d36,#181c22);clip-path:polygon(0 12%,55% 58%,55% 100%,0 100%)}
+#top::after{content:"";position:absolute;top:0;right:0;bottom:0;width:50%;background:rgba(255,255,255,.09);border-radius:20px}
+#top .in{position:relative;z-index:1;width:100%}
+#top .btn{border-width:1px}.btn{font-weight:500}.strip{font-weight:500}
+.play-it{box-shadow:none;border-radius:18px;max-width:500px}.play-it h2{font-weight:500}.play-it button{border-width:1px;border-radius:99px;padding-left:18px;font-weight:500}
+#work,#more{background:light-dark(#f2f2f2,var(--dark))}#work{margin-top:10px;border-radius:20px 20px 0 0}#more{border-radius:0 0 20px 20px;padding-top:0}
+.head{margin-bottom:36px}.card{--panel:light-dark(#fff,#262c34)}.card,.set{border-radius:20px}.card.big{grid-column:1/-1}.card.big h3{max-width:24em}.set+.set{margin-top:20px}
+.set>.kind{font-weight:500}.set .go{padding-top:0}
+#filters button{border-width:1px;font-weight:500;background:light-dark(#fff,transparent)}
+#path{margin:10px 0 0}.job{border-top-width:1px}#about img{border-radius:20px;border:0}
+#mail{font-weight:300}
+@media(max-width:900px){#top .in{grid-template-columns:minmax(0,1fr)}#top::after{display:none}#top::before{clip-path:polygon(0 8%,100% 46%,100% 100%,0 100%)}#top{padding-top:104px}.play-it{margin:0}}
+@media(max-width:680px){body{padding:6px}header{left:6px;right:6px;top:6px}header .in{min-height:72px}header b{font-size:18px}#top{padding-top:92px;padding-bottom:20px}.play-it{max-width:none}}
+</style></head><body>
+<svg style="display:none"><symbol id="i-arrow-right" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></symbol><symbol id="i-article" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z" /><path d="M7 8h10" /><path d="M7 12h10" /><path d="M7 16h10" /></symbol><symbol id="i-backpack" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 18v-6a6 6 0 0 1 6 -6h2a6 6 0 0 1 6 6v6a3 3 0 0 1 -3 3h-8a3 3 0 0 1 -3 -3z" /><path d="M10 6v-1a2 2 0 1 1 4 0v1" /><path d="M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4" /><path d="M11 10h2" /></symbol><symbol id="i-brand-linkedin" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M8 11v5" /><path d="M8 8v.01" /><path d="M12 16v-5" /><path d="M16 16v-3a2 2 0 1 0 -4 0" /><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z" /></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 7m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z" /><path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" /><path d="M12 12l0 .01" /><path d="M3 13a20 20 0 0 0 18 0" /></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7" /><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3" /><path d="M9.7 17l4.6 0" /></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" /><path d="M16 3v4" /><path d="M8 3v4" /><path d="M4 11h16" /><path d="M11 15h1" /><path d="M12 15v3" /></symbol><symbol id="i-certificate" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5" /><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73" /><path d="M6 9l12 0" /><path d="M6 12l3 0" /><path d="M6 15l2 0" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M12 7v5l3 3" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z" /><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" /></symbol><symbol id="i-credit-card" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 5m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z" /><path d="M3 10l18 0" /><path d="M7 15l.01 0" /><path d="M11 15l2 0" /></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 5a5 5 0 0 1 7 0a5 5 0 0 0 7 0v9a5 5 0 0 1 -7 0a5 5 0 0 0 -7 0v-9z" /><path d="M5 21v-7" /></symbol><symbol id="i-headphones" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 13m0 2a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2z" /><path d="M15 13m0 2a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2z" /><path d="M4 15v-3a8 8 0 0 1 16 0v3" /></symbol><symbol id="i-language" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 5h7" /><path d="M9 3v2c0 4.418 -2.239 8 -5 8" /><path d="M5 9c0 2.144 2.952 3.908 6.7 4" /><path d="M12 20l4 -9l4 9" /><path d="M19.1 18h-6.2" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" /><path d="M3 7l9 6l9 -6" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z" /></symbol><symbol id="i-microscope" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 21h14" /><path d="M6 18h2" /><path d="M7 18v3" /><path d="M9 11l3 3l6 -6l-3 -3z" /><path d="M10.5 12.5l-1.5 1.5" /><path d="M17 3l3 3" /><path d="M12 21a6 6 0 0 0 3.715 -10.712" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" /><path d="M13.5 6.5l4 4" /></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" /></symbol><symbol id="i-player-play" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 4v16l13 -8z" /></symbol><symbol id="i-rotate" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M19.95 11a8 8 0 1 0 -.5 4m.5 5v-5h-5" /></symbol><symbol id="i-school" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6" /><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4" /></symbol><symbol id="i-tools" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 21h4l13 -13a1.5 1.5 0 0 0 -4 -4l-13 13v4" /><path d="M14.5 5.5l4 4" /><path d="M12 8l-5 -5l-4 4l5 5" /><path d="M7 8l-1.5 1.5" /><path d="M16 12l5 5l-4 4l-5 -5" /><path d="M16 17l-1.5 1.5" /></symbol><symbol id="i-video" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 10l4.553 -2.276a1 1 0 0 1 1.447 .894v6.764a1 1 0 0 1 -1.447 .894l-4.553 -2.276v-4z" /><path d="M3 6m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z" /></symbol></svg>
+<a class="skip" href="#work">Skip to work</a>
+<header><div class="in"><b>Jaya Bahaduri</b><nav aria-label="Main"><a href="#work">Work</a><a class="x" href="#path">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
+<main>
+<section id="top" class="band"><div class="in">
+<div><h1 id="h1">I turn medical science into words people understand.</h1>
+<p id="intro">Content writer and instructional designer with an MSc in Microbiology and 2+ years of experience in articles, patient guides, scripts and e-learning.</p>
+<div class="row"><a class="btn full" href="#work"><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg>See my work</a><a class="btn" href="#contact"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Contact me</a></div></div>
+<svg id="dish" viewBox="0 0 600 600" role="group" aria-label="Each label opens one type of work."></svg>
+</div></section>
+
+<section id="work" class="band"><div class="in">
+<div class="head"><div><h2>Selected work</h2><p id="sub">The cost and health guides show the order in which they answer the reader’s questions.</p></div></div>
+<div id="filters" role="group" aria-label="Filter work by type"></div>
+<div id="cards" aria-live="polite"></div></div></section>
+
+<section id="path" class="band"><div class="in"><h2 style="margin-bottom:32px">Experience</h2><div id="jobs"></div></div></section>
+
+<section id="about" class="band"><div class="in"><img src="photo.jpg" alt="Portrait of Jaya Bahaduri" width="640" height="640">
+<div><h2 id="ah">From the lab to the page</h2>
+<p id="at">I studied microbiology at the University of Delhi, contributed to a published systematic review, and then moved into healthcare content. I write in plain language and check the information behind it.</p>
+<div class="two" id="facts"></div></div></div></section>
+
+<section id="contact" class="band"><div class="in"><h2 id="ch">Have a topic that needs clear words?</h2>
+<a id="mail" href="mailto:jayabahaduri2244@gmail.com">jayabahaduri2244@gmail.com</a>
+<div class="row"><button class="btn full" id="copy" type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy email</span></button><a class="btn" href="https://www.linkedin.com/in/jayabahaduri2218"><svg class="ic" aria-hidden="true"><use href="#i-brand-linkedin"/></svg>Open LinkedIn</a></div>
+<small><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg>Based in Noida, India.</small></div></section>
+</main>
+<script>
+window.VIEW={"h1": "I design courses where learners make the decisions.", "intro": "Instructional designer with an MSc in Microbiology. I write storyboards, prototypes and job aids, and build e-learning in Articulate Storyline 360.", "kinds": ["learn", "video", "research", "guide"], "top": ["review", "breast"], "dish": ["learn", "video", "guide", "research"], "facts": [2, 3, 0, 1], "learning": ["Written and visual storyboards, prototypes, job aids, curriculum design", "Learning objectives, scenario-based learning, assessments, microlearning, blended learning", "ADDIE, SAM, Bloom’s Taxonomy, Kirkpatrick Model, Adult Learning Principles"], "ah": "From the lab to the lesson", "at": "I studied microbiology at the University of Delhi, then moved into healthcare content and learning design. At Virohan I developed the curriculum structure and subject-wise content for a course for allied healthcare professionals.", "ch": "Have a course that needs a clear storyboard?", "strip": [["map-pin", "Noida, India"], ["clock", "Can join immediately"], ["briefcase", "1 year in instructional design, 2+ in content"], ["language", "English and Hindi"]], "sub": "Two self-initiated projects, with the storyboards behind them.", "letter": true, "scene": "decide", "names": {"guide": "Health guides"}, "skills": ["Video scripts, podcast scripts, articles, healthcare content", "Languages: English and Hindi"], "accent": "make the decisions"};
+{
+const $=i=>document.getElementById(i);
+const v=window.VIEW||{};
+for(const i of ['h1','intro','sub','ah','at','ch'])if(v[i])$(i).textContent=v[i];
+if(v.accent)$('h1').innerHTML=$('h1').textContent.replace(v.accent,'<em>$&</em>');
+if(v.eyebrow)$('h1').insertAdjacentHTML('beforebegin',`<p class="eyebrow">${v.eyebrow}</p>`);
+const I=(n,a='class="ic"')=>`<svg ${a} viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const arrow=I('arrow-right');
+const icon={guide:'article',research:'microscope',learn:'school',video:'video',...v.icons};
+const names={guide:'Patient guides',research:'Research',learn:'E-learning',video:'Video and podcast',...v.names};
+const kinds=v.kinds||['guide','research','learn','video'];
+const types={all:'All work',...Object.fromEntries(kinds.filter(k=>!v.letter||k!='learn').map(k=>[k,names[k]]))};
+let work=[
+{t:'learn',k:'E-learning, self-initiated project',id:'quest',h:'The Clinical Quest',p:'A gamified, self-paced module that makes knowledge reinforcement more engaging for healthcare students.',
+ f:[['My role','Designed and developed the module'],['Approach','Points-based score, different question formats, and feedback for right and wrong answers'],['Learning','Questions structured with Bloom’s Taxonomy'],['Built in','Articulate Storyline 360']],g:'Play the module',u:'https://360.eu.articulate.com/review/content/e11569a6-9f89-4e8d-a517-90797dbbb84c/review'},
+{t:'research',k:'Published research',id:'review',h:'Micronutrient deficiency in India: a systematic review and meta-analysis',p:'Published in the Journal of Nutritional Science.',
+ f:[['My role','Contributor, with the CSIR Summer Research training team'],['Supervisor','Dr. Venkatesh U, AIIMS Gorakhpur'],['Institute','CSIR-NEIST (remote)']],g:'Read the paper',u:'https://www.cambridge.org/core/journals/journal-of-nutritional-science/article/micronutrients-deficiency-in-india-a-systematic-review-and-metaanalysis/6C38438243F4AE6748E6968C638D60C2'},
+{t:'guide',k:'Medsurge India',id:'breast',h:'Breast density and your mammogram report',s:['What are the types of breast tissue?','What do the density categories mean?','Does density raise cancer risk?','Do I need more screening?','Key takeaways'],u:'https://medsurgeindia.com/breast-density-and-your-mammogram-report/'},
+{t:'guide',k:'Medsurge India',id:'astro',h:'Astrocytoma treatment cost in India',s:['What is astrocytoma?','What does treatment cost?','What are the signs and causes?','How is it diagnosed and treated?','Common questions'],u:'https://medsurgeindia.com/cost/astrocytoma-treatment-cost-in-india/'},
+{t:'guide',k:'Medsurge India',id:'spina',h:'Spina bifida treatment cost in India',s:['What is spina bifida?','What are the types?','What changes the cost?','How is it treated?','Common questions'],u:'https://medsurgeindia.com/cost/spina-bifida-treatment-cost-in-india/'},
+{t:'guide',k:'BMT Clinic',id:'marrow',h:'Bone marrow transplant cost in India',s:['What does it cost in each city?','What changes the cost?','What are the types?','Who may need one?','How do I prepare?'],u:'https://bmtclinic.com/treatment/cost-of-bone-marrow-transplant-in-india/'},
+{t:'guide',k:'Dr. N. K. Magu',id:'limb',h:'Limb lengthening surgery cost in India',s:['What is the surgery?','What is it for?','What does it cost?','How is it done?','Common questions'],u:'https://drnkmagu.com/treatment/limb-lengthening-cost-surgery-in-india'},
+{t:'guide',k:'Medsurge India',id:'neuro',h:'Top 10 neurologists in India',p:'A list page that introduces ten neurologists, one by one, for readers who are looking for a specialist.',g:'Read the list',u:'https://medsurgeindia.com/top-10-neurologist-in-india/'},
+{t:'video',c:'rose',k:'Video',id:'epilepsy',h:'Epilepsy',g:'Watch on YouTube',u:'https://youtu.be/BHo3UkI2-H8'},
+{t:'video',c:'rose',k:'Video',id:'limbvid',h:'Limb lengthening surgery',g:'Watch on YouTube',u:'https://youtu.be/s2qK-Wv7zFY'},
+{t:'video',c:'rose',k:'Podcast',id:'ivf',h:'Cost of IVF in India',g:'Listen on YouTube',u:'https://youtu.be/vzgWWzG7vhc'}];
+const sets=[];
+if(v.letter)sets.push(
+{t:'learn',id:'letter',k:'Scenario-based course design, self-initiated project',h:'One Letter Off',p:'A phishing awareness course of about 15 minutes. Staff make the decisions for Riya, an accounts executive who gets an email asking her to pay a vendor’s new bank account. They see what each choice leads to, then practise a routine: pause, check, call, report.',
+ docs:[['written-storyboard','Written storyboard','Narration, on-screen text, feedback and technical notes for all 37 slides.'],['visual-storyboard','Visual storyboard','Each screen drawn as a frame, with its narration and interaction.'],['prototype','Prototype','Every screen in order, with links that follow the learner’s choices.'],['job-aids','Job aids','Three printable pages: a checklist, a call-back script and first steps after a wrong payment.']],
+ by:'Jaya Bahaduri',note:'The people, companies and amounts in the course are fictional.'});
+if(v.letter){const q=work.splice(work.findIndex(w=>w.id=='quest'),1)[0];sets.push({...q,by:'Jaya Bahaduri',p:'A gamified, self-paced module. Healthcare trainees make ten everyday clinical decisions during one hospital shift.',
+ docs:[['quest-module','Playable module','Play all ten questions and see the feedback.',[['Play the module',q.u]]],['quest-storyboard','Written storyboard','Narration, on-screen text, feedback, scoring and technical notes for all 13 slides.',[['Open PDF','docs/clinical-quest-storyboard.pdf']]]]})}
+const top2=v.top||['quest','review'];
+const at=w=>top2.includes(w.id)?top2.indexOf(w.id):2+kinds.indexOf(w.t);
+work=work.map((w,i)=>[w,i]).sort((a,b)=>at(a[0])-at(b[0])||a[1]-b[1]).map(x=>x[0]);
+top2.slice(0,v.letter?1:2).forEach((i,n)=>Object.assign(work.find(w=>w.id==i),{big:1,c:['deep','amber'][n]}));
+// Word files open in Microsoft's online viewer, which needs the site's public address
+const word=f=>'https://view.officeapps.live.com/op/view.aspx?src='+encodeURIComponent(new URL(`docs/one-letter-off-${f}.docx`,location.href.split('#')[0]).href);
+const link=(l,u,h)=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${l}: ${h}">${l}</a>`;
+const set=w=>`<article class="set${w.f?' dark':''}"><div class="txt"><span class="kind">${I(icon[w.t])}${w.k}</span><h3>${w.h}</h3><p><strong>Created by ${w.by}</strong></p><p>${w.p}</p>${w.f?`<ul class="facts">${w.f.map(f=>`<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join('')}</ul>`:''}</div><ul class="docs">${w.docs.map(([f,h,p,l])=>`<li><img src="docs/${f}.jpg" alt="" width="640" height="427" loading="lazy"><div><h4>${h}</h4><p>${p}</p><span>${(l||[['Open document',word(f)],['PDF',`docs/one-letter-off-${f}.pdf`]]).map(([a,u])=>link(a,u,h)).join('')}</span></div></li>`).join('')}</ul>${w.note?`<small>${w.note}</small>`:''}</article>`;
+if(v.letter){$('work').querySelector('.in').lastElementChild.remove();$('filters').remove();
+$('work').querySelector('h2').textContent='Instructional design';$('work').querySelector('.in').insertAdjacentHTML('beforeend',sets.map(set).join(''));
+$('work').insertAdjacentHTML('afterend','<section id="more" class="band"><div class="in"><div class="head"><h2>Content and research</h2></div><div id="filters" role="group" aria-label="Filter work by type"></div><div id="cards" aria-live="polite"></div></div></section>')}
+$('cards').innerHTML=work.map(w=>`<a class="card ${w.big?'big':''} ${w.c||''}" data-t="${w.t}" href="${w.u}">${w.t=='video'?''+`<i class="play">${I(w.k=='Podcast'?'headphones':'player-play')}</i>`+'':''}<span class="kind">${I(icon[w.t])}${w.k}</span><h3>${w.h}</h3>${w.p?`<p>${w.p}</p>`:''}${w.f?`<ul class="facts">${w.f.map(f=>`<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join('')}</ul>`:''}${w.s?`<ol class="path">${w.s.map(s=>`<li>${s}</li>`).join('')}</ol>`:''}<span class="go">${w.g||'Read the guide'} ${arrow}</span></a>`).join('');
+$('filters').innerHTML=Object.entries(types).map(([k,v])=>`<button type="button" id="f-${k}" data-f="${k}" aria-pressed="${k=='all'}">${I(k=='all'?'briefcase':icon[k])}${v}</button>`).join('');
+const pick=f=>{for(const b of $('filters').children)b.setAttribute('aria-pressed',b.dataset.f==f);for(const c of $('cards').children)c.hidden=f!='all'&&c.dataset.t!=f};
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.f)});
+const n=t=>work.filter(w=>w.t==t).length;
+const order=v.dish||['guide','video','learn','research'];
+const words=t=>names[t].replace('Video and podcast','Video and|podcast').replace('Patient guides','Patient|guides').replace('Web guides','Web|guides').split('|');
+const stop=(t,x,y)=>{const l=names[t],w=l.length*13.4+162;return `<a href="#work" data-f="${t}" aria-label="${l}, ${n(t)}"><g class="c"><rect x="${x+3}" y="${y+6}" width="${w}" height="76" rx="38" fill="var(--dark)" opacity=".35"/><rect class="b" x="${x}" y="${y}" width="${w}" height="76" rx="38" fill="#fff"/><circle cx="${x+38}" cy="${y+38}" r="29" fill="var(--amber)"/>${I(icon[t],`x="${x+21}" y="${y+21}" width="34" height="34" fill="none" stroke="var(--dark)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"`)}<text x="${x+80}" y="${y+47}" style="text-anchor:start;font-size:24px">${l}</text><text x="${x+w-28}" y="${y+47}" style="text-anchor:end;font-size:24px;font-weight:600">${n(t)}</text></g></a>`};
+const scenes={
+storyboard:()=>{const fills=['var(--amber)','var(--light)','#fff','var(--rose)'],pos=[[12,12],[312,12],[12,312],[312,312]];
+return `${[[292,150,0],[292,450,0]].map(p=>`<path d="M${p[0]} ${p[1]}h20" stroke="var(--amber)" stroke-width="7" stroke-linecap="round"/>`).join('')}<path d="M440 288v12H152v12" fill="none" stroke="var(--amber)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>${order.map((t,i)=>{const [x,y]=pos[i];return `<a href="#work" data-f="${t}" aria-label="${names[t]}, ${n(t)}"><g class="c"><rect x="${x+4}" y="${y+7}" width="276" height="272" rx="22" fill="#000" opacity=".3"/><rect class="b" x="${x}" y="${y}" width="276" height="272" rx="22" fill="#fff"/><rect x="${x+14}" y="${y+14}" width="248" height="142" rx="12" fill="${fills[i]}" stroke="var(--dark)" stroke-width="3"/>${I(icon[t],`x="${x+99}" y="${y+46}" width="78" height="78" fill="none" stroke="var(--dark)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"`)}<text x="${x+30}" y="${y+44}" style="text-anchor:start;font-size:21px">${i+1}</text><text x="${x+16}" y="${y+196}" style="text-anchor:start;font-size:24px">${names[t]}</text><text x="${x+16}" y="${y+226}" style="text-anchor:start;font-size:20px;font-weight:500">${n(t)} ${n(t)>1?'pieces':'piece'}</text><path d="M${x+18} ${y+247}h150" stroke="var(--dark)" stroke-opacity=".22" stroke-width="6" stroke-linecap="round"/></g></a>`}).join('')}`},
+route:()=>`<defs><clipPath id="cp"><rect x="10" y="10" width="580" height="580" rx="44"/></clipPath></defs><g clip-path="url(#cp)"><rect width="600" height="600" fill="color-mix(in srgb,var(--light) 32%,#fff)"/><circle cx="470" cy="112" r="56" fill="var(--amber)"/><path d="M0 330L110 200l70 70L300 110l110 150 70-60 120 130v270H0z" fill="var(--light)"/><path d="M300 110l44 60-26 20-22-16-24 22-20-20z" fill="#fff"/><path d="M0 400l120-90 110 80 130-130 120 130 120-70v280H0z" fill="var(--deep)"/><path d="M0 510q150-70 300-20t300-30v140H0z" fill="var(--dark)"/><path d="M70 560C180 500 470 520 440 440S130 400 170 310s250-10 230-90-90-60-100-104" fill="none" stroke="var(--rose)" stroke-width="7" stroke-dasharray="3 17" stroke-linecap="round"/>${I(v.start||'backpack','x="44" y="530" width="48" height="48" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"')}${I(v.end||'flag','x="284" y="58" width="50" height="50" fill="none" stroke="var(--dark)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"')}</g>${[[36,438],[182,346],[36,254],[250,162]].map((p,i)=>stop(order[i],...p)).join('')}`,
+dish:()=>{const slots=[[210,225,122],[392,390,102],[412,180,86],[203,430,82]],fill=['var(--light)','var(--rose)','#fff','var(--amber)'];
+return `<circle cx="312" cy="318" r="272" fill="var(--dark)" opacity=".18"/><circle cx="300" cy="300" r="284" fill="#fff" stroke="var(--dark)" stroke-width="5"/><circle cx="300" cy="300" r="260" fill="var(--deep)"/><path d="M58 300a242 242 0 0 1 150-224" fill="none" stroke="var(--deepline)" stroke-width="10" stroke-linecap="round"/>${order.map((t,i)=>{const [x,y,r]=slots[i],l=words(t);return `<a href="#work" data-f="${t}" aria-label="${types[t]}, ${n(t)}"><g class="c"><circle cx="${x+5}" cy="${y+8}" r="${r}" fill="var(--dark)" opacity=".5"/><circle class="b" cx="${x}" cy="${y}" r="${r}" fill="${fill[i]}"/>${I(icon[t],`x="${x-17}" y="${y-r+14}" width="34" height="34" fill="none" stroke="var(--dark)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"`)}${l.map((s,i)=>`<text x="${x}" y="${y+(i-l.length/2)*28+26}">${s}</text>`).join('')}<text class="n" x="${x}" y="${y+l.length*14+26}">${n(t)}</text></g></a>`}).join('')}`}};
+if(v.strip)document.querySelector('#top .row').insertAdjacentHTML('afterend',`<ul class="strip">${v.strip.map(([i,t])=>`<li>${I(i)}${t}</li>`).join('')}</ul>`);
+if(v.scene=='decide'){
+const steps={
+ask:['Riya looks at her laptop, unsure what to do.','What should Riya do?','It is 4:57 PM on Friday. An email asks Riya to pay a vendor’s new bank account.',[['pay','credit-card','Pay now. The invoice is due today.'],['reply','mail','Reply to the email and ask.'],['call','phone','Call the vendor before paying.']]],
+pay:['Monday morning. Riya is on the phone and looks worried.','“We haven’t received your payment.”','It is Monday. The scammer has had the whole weekend to move the money.'],
+reply:['Monday morning. Riya is on the phone and looks worried.','Right instinct, wrong channel','Replying to a suspicious email only reaches the person who sent it.'],
+call:['Riya smiles beside her laptop.','Paid on time, to the right people','Riya called the number saved in the vendor file, so the money reached the real account.']};
+$('dish').outerHTML='<section class="play-it" id="dish" aria-label="Try one decision from the course One Letter Off"></section>';
+const show=(k,focus)=>{const [alt,h,p,c]=steps[k];$('dish').innerHTML=`<img src="docs/scene-${k}.jpg" alt="${alt}" width="986" height="814"><div aria-live="polite"><h2 tabindex="-1">${h}</h2><p>${p}</p>${(c||[['ask','rotate','Try another choice']]).map(([to,i,t])=>`<button type="button" data-to="${to}">${I(i)}${t}</button>`).join('')}${c?'':`<button type="button" data-to="work">${I('arrow-right')}See the full course</button>`}</div>`;if(focus)$('dish').querySelector('h2').focus({preventScroll:true})};
+show('ask');
+for(const k in steps)new Image().src=`docs/scene-${k}.jpg`;
+$('dish').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.dataset.to=='work'?$('work').scrollIntoView():show(b.dataset.to,1)});
+}else $('dish').innerHTML=scenes[v.scene||'dish']();
+$('dish').addEventListener('click',e=>{const a=e.target.closest('a');if(a)pick(a.dataset.f)});
+$('jobs').innerHTML=[
+['Senior Associate, Content & Pedagogy','Virohan Private Limited','Jul 2026 – Nov 2026',['Developed curriculum structure and subject-wise content for a course for allied healthcare professionals.','Wrote video scripts that turned complex healthcare topics into clear lessons.','Worked with video editors and internal teams from development to quality review.']],
+['Web Content Writer','Freelance','Apr 2026 – Jul 2026',['Planned and wrote SEO blogs and website pages around search intent.','Created landing pages shaped by audience behaviour and business goals.','Managed Reddit and Quora communities.']],
+['Content Writer & Social Media Specialist','Medsurge India','Sep 2024 – Apr 2026',['Wrote SEO blogs and website content for three healthcare brands.','Created landing pages that explained medical topics in plain language.','Wrote podcast scripts, social media content, marketing copy and eBooks.']]
+].map(j=>`<article class="job"><div><h3>${j[0].replace('&','&amp;')}</h3><span>${I('briefcase')}${j[1]}</span><span>${I('calendar')}${j[2]}</span></div><ul>${j[3].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+const facts=[
+['Education','certificate',['MSc Microbiology, University of Delhi, 2024','BSc (Honours) Microbiology, Shaheed Rajguru College of Applied Sciences for Women, 2022']],
+['Writing and SEO','pencil',v.skills||['Articles, medical and healthcare content, landing pages, social media, scripts','Keyword research and on-page SEO']],
+['Learning design','bulb',v.learning||['Storyboarding, learning objectives, assessments, microlearning','ADDIE, SAM, Bloom’s Taxonomy, Kirkpatrick Model']],
+['Tools','tools',['Articulate Storyline 360, Rise 360, Camtasia, Vyond','Figma, Canva, WordPress, Notion, PowerPoint, Excel']]
+];
+$('facts').innerHTML=(v.facts||[0,1,2,3]).map(i=>facts[i]).map(f=>`<div><h3>${I(f[1])}${f[0]}</h3><ul>${f[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('copy').addEventListener('click',async e=>{const t=$('copy').querySelector('span');try{await navigator.clipboard.writeText('jayabahaduri2244@gmail.com');t.textContent='Email copied'}catch{getSelection().selectAllChildren($('mail'));t.textContent='Email selected, press copy'}setTimeout(()=>t.textContent='Copy email',2500)});
+}
+</script></body></html>
